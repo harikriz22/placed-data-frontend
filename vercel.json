@@ -1,7 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
-    { "source": "/(api|media)/(.*)", "destination": "https://techmindz-placements-api.onrender.com/$1/$2" },
+    { "source": "/(api|media)/(.*)", "destination": "https://placed-data-backend.onrender.com/$1/$2" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
