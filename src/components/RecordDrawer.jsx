@@ -19,8 +19,9 @@ const sections = (o) => [
   ['Student', [
     ['full_name', 'Name', 'text', null, true],
     ['contact_number', 'Contact number', 'tel', null, true],
-    ['email', 'Email', 'email'],
     ['course', 'Course at TechMindZ', 'select', pairs(o?.courses), true],
+    ['batch_name', 'Batch name', 'text'],
+    ['trainer_name', 'Trainer name', 'text'],
     ['qualification', 'Educational qualification', 'text', null, true],
     ['college', 'College name', 'text', null, true],
   ]],
@@ -32,7 +33,7 @@ const sections = (o) => [
     ['placement_year', 'Placed year', 'number', null, true],
     ['job_location', 'Job location', 'text'],
     ['joining_date', 'Joining date', 'date'],
-    ['package', 'Package (e.g. 4.5 LPA)', 'text'],
+    ['package', 'Package (amount or N/A if not applicable)', 'text'],
     ['placed_by_tmz', 'Placement team', 'text'],
   ]],
   ['Photo and design', [

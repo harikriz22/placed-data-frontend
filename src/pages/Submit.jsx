@@ -46,7 +46,7 @@ export default function Submit() {
       <div className="submit-intro">
         <h1>You got the job. Tell us about it.</h1>
         <p>Fill in your placement details and the Placement Department will check them before they are published.
-          Your contact number and email are never shown publicly.</p>
+          Your contact number is never shown publicly.</p>
       </div>
 
       <form onSubmit={onSubmit} className="form">
@@ -56,12 +56,15 @@ export default function Submit() {
           <Field label="Full name" required hint="As it should appear on the website."><input name="full_name" required maxLength={120} />{err('full_name')}</Field>
           <div className="row2">
             <Field label="Contact number" required><input name="contact_number" type="tel" required pattern="[0-9+\- ]{7,20}" />{err('contact_number')}</Field>
-            <Field label="Email address" required><input name="email" type="email" required />{err('email')}</Field>
+            <Field label="Course completed at TechMindZ" required>
+              <select name="course" required defaultValue=""><option value="" disabled>Select course</option>
+                {opts?.courses.map((c) => <option key={c}>{c}</option>)}</select>{err('course')}
+            </Field>
           </div>
-          <Field label="Course completed at TechMindZ" required>
-            <select name="course" required defaultValue=""><option value="" disabled>Select course</option>
-              {opts?.courses.map((c) => <option key={c}>{c}</option>)}</select>{err('course')}
-          </Field>
+          <div className="row2">
+            <Field label="Batch name"><input name="batch_name" maxLength={120} />{err('batch_name')}</Field>
+            <Field label="Trainer name"><input name="trainer_name" maxLength={120} />{err('trainer_name')}</Field>
+          </div>
           <div className="row2">
             <Field label="Educational qualification" required><input name="qualification" required placeholder="e.g. B.Tech CSE" />{err('qualification')}</Field>
             <Field label="College / University name" required><input name="college" required />{err('college')}</Field>
@@ -85,8 +88,8 @@ export default function Submit() {
             <Field label="Designation / Job role" required><input name="designation" required />{err('designation')}</Field>
             <Field label="Job location" required><input name="job_location" required />{err('job_location')}</Field>
           </div>
-          <Field label="Package" hint="For the Placement Department only, never shown publicly.">
-            <input name="package" maxLength={40} placeholder="e.g. 4.5 LPA" />{err('package')}
+          <Field label="Package details" hint="Mention the package amount or enter N/A if not applicable. For the Placement Department only, never shown publicly.">
+            <input name="package" maxLength={40} placeholder="e.g. 4.5 LPA or N/A" />{err('package')}
           </Field>
           <div className="row3">
             <Field label="Placement month" required>

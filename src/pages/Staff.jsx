@@ -76,6 +76,8 @@ const COLUMNS = [
   ['Company', (p) => p.company],
   ['Designation / Job Role', (p) => p.designation],
   ['Course at TechMindZ', (p) => p.course],
+  ['Batch Name', (p) => p.batch_name, (p, patch) => <InlineText value={p.batch_name} label="Batch Name" onSave={(v) => patch(p.id, { batch_name: v })} />],
+  ['Trainer Name', (p) => p.trainer_name, (p, patch) => <InlineText value={p.trainer_name} label="Trainer Name" onSave={(v) => patch(p.id, { trainer_name: v })} />],
   ['Educational Qualification', (p) => p.qualification],
   ['College Name', (p) => p.college],
   ['Photo 1', (p) => abs(p.photo), (p) => p.photo && <a href={p.photo} target="_blank" rel="noopener noreferrer"><img className="avatar" src={p.photo} alt="" loading="lazy" /></a>],
@@ -111,8 +113,8 @@ function downloadCsv(rows, name) {
     if (/^[=+\-@\t\r]/.test(s)) s = "'" + s // stop Excel running formulas typed into the form
     return `"${s.replace(/"/g, '""')}"`
   }
-  const lines = [['Name', 'Email', ...COLUMNS.map((c) => c[0])],
-    ...rows.map((p) => [p.full_name, p.email, ...COLUMNS.map((c) => c[1](p))])]
+  const lines = [['SL', 'Name', ...COLUMNS.map((c) => c[0])],
+    ...rows.map((p, idx) => [idx + 1, p.full_name, ...COLUMNS.map((c) => c[1](p))])]
   const url = URL.createObjectURL(new Blob(['﻿' + lines.map((r) => r.map(cell).join(',')).join('\r\n')], { type: 'text/csv' }))
   const a = Object.assign(document.createElement('a'), { href: url, download: name })
   a.click()
@@ -429,7 +431,7 @@ function Dashboard() {
   const [rows, setRows] = useState(null)
   const [error, setError] = useState('')
   const [rowError, setRowError] = useState('')
-  const [f, setF] = useState({ year: '', stage: '', status: '', course: '', q: '' })
+  const [f, setF] = useState({ year: '', month: '', stage: '', status: '', course: '', q: '' })
   const [editing, setEditing] = useState(null) // a record, {} for new, or null
   const set = (k) => (e) => setF({ ...f, [k]: e.target.value })
 
@@ -445,8 +447,9 @@ function Dashboard() {
   const inYear = all.filter((p) => !f.year || p.placement_year === +f.year)
   const q = f.q.trim().toLowerCase()
   const shown = inYear.filter((p) =>
-    (!f.stage || inStep(p, f.stage)) && (!f.status || p.status === f.status) && (!f.course || p.course === f.course) &&
-    (!q || [p.full_name, p.company, p.college, p.contact_number, p.email].some((v) => v.toLowerCase().includes(q))))
+    (!f.stage || inStep(p, f.stage)) && (!f.status || p.status === f.status) &&
+    (!f.course || p.course === f.course) && (!f.month || p.placement_month === +f.month) &&
+    (!q || [p.full_name, p.company, p.college, p.contact_number, p.batch_name, p.trainer_name].some((v) => (v || '').toLowerCase().includes(q))))
   const waiting = (stage) => inYear.filter((p) => inStep(p, stage)).length
 
   function saved(rec) {
@@ -484,7 +487,8 @@ function Dashboard() {
     <main className="staff-main">
       <div className="staff-head">
         <div>
-          <h1>Placed students</h1>
+          <h1>Congrats Post_ &amp; Leader Board -Social Media 2025_2026</h1>
+          <p className="total-students-count">Total students: {all.length}</p>
           <div className="year-tabs" role="tablist" aria-label="Placement year">
             {years.map((y) => tab(String(y), y))}
             {tab('', 'All years')}
@@ -512,14 +516,17 @@ function Dashboard() {
       </div>
 
       <div className="toolbar">
-        <input type="search" placeholder="Search by name, company, college, phone or email" value={f.q} onChange={set('q')} aria-label="Search" />
+        <input type="search" placeholder="Search by name, company, college, phone, batch or trainer" value={f.q} onChange={set('q')} aria-label="Search" />
+        <select value={f.month} onChange={set('month')} aria-label="Placed month">
+          <option value="">All months</option>{opts?.months.map((m) => <option key={m.value} value={m.value}>{m.label}</option>)}
+        </select>
         <select value={f.course} onChange={set('course')} aria-label="Course">
           <option value="">All courses</option>{opts?.courses.map((c) => <option key={c}>{c}</option>)}
         </select>
         <select value={f.status} onChange={set('status')} aria-label="Verification status">
           <option value="">Any status</option>{STATUSES.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
         </select>
-        <span className="result-count">{shown.length} of {inYear.length}</span>
+        <span className="result-count">{shown.length} of {inYear.length} shown (Total: {all.length})</span>
       </div>
 
       {error && <p className="alert error">Could not load records: {error}</p>}
@@ -528,11 +535,12 @@ function Dashboard() {
       <div className="staff-table-wrap">
         <table className="staff-table">
           <thead>
-            <tr><th className="sticky">Name</th>{COLUMNS.map(([h]) => <th key={h}>{h}</th>)}</tr>
+            <tr><th className="sl-col">SL</th><th className="sticky">Name</th>{COLUMNS.map(([h]) => <th key={h}>{h}</th>)}</tr>
           </thead>
           <tbody>
-            {shown.map((p) => (
+            {shown.map((p, idx) => (
               <tr key={p.id}>
+                <td className="sl-col">{idx + 1}</td>
                 <td className="sticky">
                   <button type="button" className="name-btn" onClick={() => setEditing(p)} aria-label={`Open ${p.full_name}`}>
                     {p.photo ? <img src={p.photo} alt="" loading="lazy" /> : <span className="no-photo" aria-hidden="true" />}
@@ -543,9 +551,9 @@ function Dashboard() {
               </tr>
             ))}
             {rows && shown.length === 0 && (
-              <tr><td className="sticky muted">No records match.</td><td colSpan={COLUMNS.length} /></tr>
+              <tr><td className="sl-col" /><td className="sticky muted">No records match.</td><td colSpan={COLUMNS.length} /></tr>
             )}
-            {!rows && !error && <tr><td className="sticky muted">Loading…</td><td colSpan={COLUMNS.length} /></tr>}
+            {!rows && !error && <tr><td className="sl-col" /><td className="sticky muted">Loading…</td><td colSpan={COLUMNS.length} /></tr>}
           </tbody>
         </table>
       </div>
@@ -572,7 +580,7 @@ export default function Staff({ adminOnly = false }) {
   }
 
   useEffect(() => {
-    document.title = adminOnly ? 'Staff accounts, TechMindZ' : 'Placements, TechMindZ'
+    document.title = adminOnly ? 'Staff accounts, TechMindZ' : 'Congrats Post_ & Leader Board -Social Media 2025_2026, TechMindZ'
     getJSON('/api/staff/me/')
       .then((d) => setUser(d.username ? { username: d.username, is_user_admin: !!d.is_user_admin } : null))
       .catch(() => setUser(null))

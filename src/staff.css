@@ -1,5 +1,5 @@
 /* Placement team app. Colours and shared controls come from styles.css. */
-.staff-app { min-height: 100vh; background: #fff; font-size: 16px; font-variant-numeric: tabular-nums; }
+.staff-app { min-height: 100vh; background: #ffffff; color: var(--ink); font-size: 14.5px; font-variant-numeric: tabular-nums; }
 .staff-app input, .staff-app select, .staff-app textarea { padding: 8px 10px; }
 .staff-app select { min-height: 41px; }
 .staff-app .small { font-size: .9rem; }
@@ -31,7 +31,7 @@
 .auth-brand-panel .cap-mark { width: 62%; }
 .auth-form-panel { display: flex; flex-direction: column; justify-content: center; padding: 40px clamp(24px, 8vw, 120px); }
 .login-card { width: 100%; max-width: 460px; }
-.login-card h1 { font-size: 2rem; font-stretch: 86%; margin-bottom: 18px; }
+.login-card h1 { font-size: 1.75rem; font-weight: 400; text-shadow: none; margin-bottom: 18px; }
 .login-card form > h1 + .muted { margin: -8px 0 18px; }
 .auth-mobile-logo { margin-bottom: 36px; }
 .auth-mobile-logo img { height: 56px; width: auto; }
@@ -44,7 +44,8 @@
 /* Page head and tabs */
 .staff-main { padding: 28px 28px 40px; }
 .staff-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
-.staff-head h1 { font-size: 2rem; font-stretch: 86%; }
+.staff-head h1 { font-size: 1.7rem; font-weight: 400; text-shadow: none; }
+.total-students-count { margin: 6px 0 0; font-size: .95rem; color: var(--ink); }
 .staff-head p { margin: 8px 0 14px; }
 .staff-actions { display: flex; gap: 8px; }
 .year-tabs { display: flex; flex-wrap: wrap; gap: 0 22px; margin-top: 10px; }
@@ -80,7 +81,7 @@
 @media (max-width: 760px) { .import-fields { grid-template-columns: 1fr; } }
 
 /* Filters */
-.toolbar { display: grid; grid-template-columns: minmax(220px, 1fr) 190px 190px auto; gap: 10px; align-items: center; margin-bottom: 14px; }
+.toolbar { display: grid; grid-template-columns: minmax(200px, 1fr) 165px 165px 165px auto; gap: 10px; align-items: center; margin-bottom: 14px; }
 .toolbar-users { grid-template-columns: minmax(220px, 400px) auto; justify-content: space-between; margin-top: 18px; }
 .result-count { color: var(--grey); white-space: nowrap; }
 
@@ -88,7 +89,8 @@
 .staff-table-wrap { overflow: auto; max-height: calc(100vh - 150px); border-top: 2px solid var(--ink); border-bottom: 1px solid var(--line); }
 .staff-table { border-collapse: separate; border-spacing: 0; min-width: 100%; font-size: .97rem; }
 .staff-table th, .staff-table td { padding: 8px 18px 8px 0; border-bottom: 1px solid var(--line); background: #fff; text-align: left; vertical-align: middle; white-space: nowrap; }
-.staff-table th { position: sticky; top: 0; z-index: 2; font-weight: 650; }
+.staff-table th { position: sticky; top: 0; z-index: 2; font-weight: 500; color: var(--ink); background: #fff; }
+.staff-table th.sl-col, .staff-table td.sl-col { width: 52px; min-width: 52px; padding-right: 12px; text-align: center; color: var(--ink); }
 .staff-table tbody tr:last-child td { border-bottom: 0; }
 .staff-table tbody tr:hover td { background: var(--mist); }
 .staff-table .sticky { position: sticky; left: 0; z-index: 1; min-width: 240px; box-shadow: 1px 0 var(--line); }
@@ -132,13 +134,13 @@
 .drawer-head { display: flex; align-items: center; gap: 18px; padding: 20px 28px; border-bottom: 1px solid var(--line); }
 .drawer-photo { width: 84px; height: 84px; border-radius: 3px; object-fit: cover; flex: none; }
 .drawer-title { flex: 1; min-width: 0; }
-.drawer-title h2 { font-size: 1.6rem; font-stretch: 86%; }
+.drawer-title h2 { font-size: 1.45rem; font-weight: 400; text-shadow: none; }
 .drawer-title p { margin: 4px 0 8px; color: var(--grey); }
 .icon-btn { align-self: flex-start; width: 40px; height: 40px; background: none; border: 0; border-radius: 4px; font-size: 1.1rem; cursor: pointer; }
 .icon-btn:hover { background: var(--mist); }
 .drawer-body { flex: 1; overflow-y: auto; padding: 24px 28px 8px; }
 .drawer-section { border: 0; padding: 0; margin: 0 0 22px; min-width: 0; }
-.drawer-section legend { padding: 0; margin-bottom: 12px; font-size: 1.2rem; font-weight: 700; }
+.drawer-section legend { padding: 0; margin-bottom: 12px; font-size: 1.15rem; font-weight: 400; text-shadow: none; }
 .drawer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
 .drawer-grid .field { margin-bottom: 14px; }
 .drawer-grid .field > span { font-weight: 500; }

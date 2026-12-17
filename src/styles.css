@@ -4,8 +4,8 @@
   --red: #d72427;
   --red-dark: #b01a1d;
   --red-soft: #fdeeee;
-  --ink: #231f20;
-  --grey: #5d5b5e;
+  --ink: #111827;
+  --grey: #374151;
   --line: #d5d4d7;
   --field-line: #8b898e;
   --mist: #f1f1f3;
@@ -13,17 +13,17 @@
   --green-soft: #e6f4ec;
   --amber: #8f5800;
   --amber-soft: #fdf2dd;
-  font-family: "Anek Latin", "Segoe UI", system-ui, sans-serif;
-  font-size: 17px;
-  line-height: 1.45;
+  font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
   color: var(--ink);
-  background: #fff;
+  background: #ffffff;
 }
 * { box-sizing: border-box; }
-body { margin: 0; -webkit-font-smoothing: antialiased; }
+body { margin: 0; background: #ffffff; color: var(--ink); -webkit-font-smoothing: antialiased; }
 img { display: block; }
 a { color: var(--red); text-underline-offset: 3px; }
-h1, h2, h3 { line-height: 1.1; letter-spacing: -.01em; margin: 0; }
+h1, h2, h3 { font-weight: 400; text-shadow: none; line-height: 1.2; letter-spacing: -.01em; margin: 0; }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
 .wrap { width: 100%; max-width: 1160px; margin: 0 auto; padding: 0 24px; }
 .muted { color: var(--grey); }
@@ -63,11 +63,11 @@ input[type='file'] { padding: 8px; }
 /* Submission page */
 .submit-page, .submitted { max-width: 768px; padding-top: 28px; padding-bottom: 56px; }
 .submit-intro { margin-bottom: 36px; }
-.submit-intro h1, .submitted h1 { font-size: clamp(2.3rem, 4.6vw, 3.5rem); font-weight: 750; font-stretch: 84%; line-height: .98; text-wrap: balance; }
-.submit-intro p, .submitted p { font-size: 1.12rem; max-width: 56ch; margin: 18px 0 0; }
+.submit-intro h1, .submitted h1 { font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 400; text-shadow: none; line-height: 1.1; text-wrap: balance; }
+.submit-intro p, .submitted p { font-size: 1rem; max-width: 56ch; margin: 16px 0 0; }
 .form > .muted { margin: 0 0 20px; }
 .form fieldset { border: 0; padding: 0; margin: 0 0 30px; min-width: 0; }
-.form legend { font-size: 1.45rem; font-weight: 700; font-stretch: 90%; padding: 0; margin-bottom: 14px; }
+.form legend { font-size: 1.3rem; font-weight: 400; text-shadow: none; padding: 0; margin-bottom: 14px; }
 
 /* Logo mark on the sign-in page */
 .cap-mark { display: block; overflow: visible; }
