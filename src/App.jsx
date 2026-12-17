@@ -1,35 +1,27 @@
-import { NavLink, Route, Routes, useLocation } from 'react-router-dom'
-import Home from './pages/Home.jsx'
-import Leaderboard from './pages/Leaderboard.jsx'
-import Stories from './pages/Stories.jsx'
+import { Link, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import Submit from './pages/Submit.jsx'
 import Staff from './pages/Staff.jsx'
 
 export default function App() {
-  if (useLocation().pathname.startsWith('/staff')) return <Staff />
+  const { pathname } = useLocation()
+  if (pathname.startsWith('/admin-dashboard')) return <Staff adminOnly />
+  if (pathname.startsWith('/staff')) return <Staff />
   return (
     <>
       <header className="nav">
         <div className="wrap nav-inner">
-          <NavLink to="/" className="brand">TECH<span>MINDZ</span> <small>Placements</small></NavLink>
-          <nav>
-            <NavLink to="/" end>Home</NavLink>
-            <NavLink to="/leaderboard">Leaderboard</NavLink>
-            <NavLink to="/stories">Success Stories</NavLink>
-            <NavLink to="/submit" className="btn btn-sm">Submit Placement</NavLink>
-          </nav>
+          <Link to="/"><img src="/techmindz-logo.png" alt="TechMindZ" className="brand-logo" /></Link>
+          <Link to="/staff" className="nav-staff">Staff sign in</Link>
         </div>
       </header>
       <main>
         <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/leaderboard" element={<Leaderboard />} />
-          <Route path="/stories" element={<Stories />} />
+          <Route path="/" element={<Submit />} />
           <Route path="/submit" element={<Submit />} />
-          <Route path="*" element={<div className="wrap section"><h1>Page not found</h1></div>} />
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
-      <footer className="footer"><div className="wrap">© {new Date().getFullYear()} TechMindZ · Verified placement records</div></footer>
+      <footer className="footer"><div className="wrap">© {new Date().getFullYear()} TechMindZ</div></footer>
     </>
   )
 }

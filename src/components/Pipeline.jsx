@@ -3,13 +3,17 @@
 export const STAGES = [
   ['verified', 'Verified by Placements', (p) => p.status === 'approved', 'Placements check'],
   ['marketing', 'Verified by Marketing', (p) => p.marketing_verified, 'Marketing check'],
-  ['design', 'Design completed', (p) => p.design_completed, 'Design'],
+  ['design', 'Design completed', (p) => !!p.marketing_photo, 'Design'],
   ['shared', 'Shared with community', (p) => p.community_shared, 'Community post'],
-  ['live', 'Live on website', (p) => p.is_published, 'Website'],
+  ['live', 'Published', (p) => p.is_published, 'Website'],
 ]
 
-// The first stage a record is still waiting on, or 'done'.
-export const stageOf = (p) => (p.status === 'rejected' ? 'rejected' : STAGES.find(([, , ok]) => !ok(p))?.[0] || 'done')
+// Is this record counted under a pipeline step? Steps are independent: a record counts under every step it still needs.
+export function inStep(p, key) {
+  if (p.status === 'rejected' || key === 'rejected') return p.status === key
+  if (key === 'done') return STAGES.every(([, , ok]) => ok(p))
+  return !STAGES.find(([k]) => k === key)[2](p)
+}
 
 export function PipelineStrip({ p }) {
   if (p.status === 'rejected') return <span className="strip-rejected">Rejected</span>

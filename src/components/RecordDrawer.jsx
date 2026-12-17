@@ -12,15 +12,14 @@ const sections = (o) => [
   ['Pipeline', [
     ['status', 'Verified by Placements', 'select', STATUSES, true],
     ['marketing_verified', 'Verified by Marketing', 'bool'],
-    ['design_completed', 'Design completed', 'bool'],
     ['community_shared', 'Shared with community', 'bool'],
-    ['is_published', 'Live on website', 'bool'],
+    ['is_published', 'Published', 'bool'],
     ['consent', 'Student agreed to public display', 'bool'],
   ]],
   ['Student', [
     ['full_name', 'Name', 'text', null, true],
     ['contact_number', 'Contact number', 'tel', null, true],
-    ['email', 'Email', 'email', null, true],
+    ['email', 'Email', 'email'],
     ['course', 'Course at TechMindZ', 'select', pairs(o?.courses), true],
     ['qualification', 'Educational qualification', 'text', null, true],
     ['college', 'College name', 'text', null, true],
@@ -28,21 +27,21 @@ const sections = (o) => [
   ['Placement', [
     ['company', 'Company / Organisation', 'text', null, true],
     ['designation', 'Designation / Job role', 'text', null, true],
-    ['placement_type', 'Placement type', 'select', pairs(o?.placement_types), true],
+    ['placement_type', 'Placement type', 'select', pairs(o?.placement_types)],
     ['placement_month', 'Placed month', 'select', pairs(o?.months), true],
     ['placement_year', 'Placed year', 'number', null, true],
-    ['job_location', 'Job location', 'text', null, true],
+    ['job_location', 'Job location', 'text'],
     ['joining_date', 'Joining date', 'date'],
     ['package', 'Package (e.g. 4.5 LPA)', 'text'],
-    ['placed_by_tmz', 'Placement by TMZ', 'bool'],
+    ['placed_by_tmz', 'Placement team', 'text'],
   ]],
-  ['Photo', [
-    ['photo', 'Photo 1', 'file'],
+  ['Photo and design', [
+    ['photo', 'Student photo', 'file'],
+    ['marketing_photo', 'Completed design (uploading it finishes the design step)', 'file'],
     ['photo_link', 'Photo link', 'url'],
-    ['photo_eta', 'Photo expected by (ETA)', 'text'],
   ]],
   ['Links and testimonial', [
-    ['journey_poster', 'Journey poster link', 'url'],
+    ['journey_poster', 'Journey poster', 'textarea'],
     ['linkedin', 'LinkedIn link', 'url'],
     ['instagram', 'Instagram link', 'url'],
     ['testimonial', 'Testimonial (shown on Success Stories)', 'textarea'],
@@ -73,6 +72,9 @@ export default function RecordDrawer({ record, opts, onClose, onSaved, onDeleted
     // Unticked checkboxes are left out of FormData; send explicit booleans.
     secs.flatMap(([, fs]) => fs).filter((f) => f[2] === 'bool').forEach(([k]) => fd.set(k, e.target[k].checked ? 'true' : 'false'))
     if (!fd.get('photo')?.size) fd.delete('photo') // keep the current photo
+    if (!fd.get('marketing_photo')?.size) fd.delete('marketing_photo')
+    // Imported records can have gaps. A gap left empty is not sent, so it does not block other edits.
+    if (!isNew) [...fd.keys()].forEach((k) => { if (!fd.get(k) && !record[k]) fd.delete(k) })
     setState({ busy: true, errors: {} })
     try {
       await handle(await send(isNew ? 'POST' : 'PATCH', isNew ? '/api/staff/placements/' : `/api/staff/placements/${record.id}/`, fd), onSaved)
@@ -103,7 +105,7 @@ export default function RecordDrawer({ record, opts, onClose, onSaved, onDeleted
         </label>
       )
     }
-    const common = { name, required, defaultValue: value ?? '' }
+    const common = { name, required: required && (isNew || !!value), defaultValue: value ?? '' }
     let control
     if (type === 'select') {
       control = (
@@ -116,12 +118,12 @@ export default function RecordDrawer({ record, opts, onClose, onSaved, onDeleted
     else if (type === 'file') {
       control = (
         <div className="photo-edit">
-          {record.photo && <img src={record.photo} alt={record.full_name} />}
-          <input type="file" name={name} accept="image/*" required={isNew} />
+          {value && <img src={value} alt={record.full_name} />}
+          <input type="file" name={name} accept="image/jpeg,image/png,image/webp" required={isNew && name === 'photo'} />
         </div>
       )
     } else control = <input type={type} {...common} {...(type === 'number' ? { min: 2000, max: 2100 } : {})} />
-    return <Field key={name} label={label} required={required || (type === 'file' && isNew)}>{control}{err(name)}</Field>
+    return <Field key={name} label={label} required={required || (type === 'file' && isNew && name === 'photo')}>{control}{err(name)}</Field>
   }
 
   return (
